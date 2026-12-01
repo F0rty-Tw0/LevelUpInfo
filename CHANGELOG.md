@@ -6,6 +6,8 @@ All releases: **0.1.x (current)**
 
 ## [Unreleased]
 
+## [0.1.13] - 2026-12-01
+
 - Fixed: a skill that trades health for mana (like Dark Sacrifice) now shows "Health" and "Mana" on its two change lines, instead of "Mana" twice.
 - The test preview now shows the stat gains from your last real level-up (for example +2 Intellect and +3 Spirit on a priest) instead of a flat "All stats (+1)". Characters that haven't leveled since installing still see the +1 sample.
 

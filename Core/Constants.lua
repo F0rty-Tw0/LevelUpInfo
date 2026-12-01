@@ -5,7 +5,7 @@ end
 
 local Constants = {
   ADDON_NAME = "LevelUpInfo",
-  VERSION = "v0.1.12",
+  VERSION = "v0.1.13",
 }
 
 ns.Constants = Constants
