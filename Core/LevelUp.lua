@@ -183,15 +183,17 @@ end
 
 -- The preview's gains: the sample, with the five stats taken from the last real
 -- ding when it raised any, so the preview shows this class's real stat split.
+-- A record merged over several levels holds summed gains, so it is not used.
 local function previewGains()
   local gains = {}
   for key, amount in pairs(SAMPLE_GAINS) do
     gains[key] = amount
   end
-  local last = charDB.last and charDB.last.gains
-  if not last then
+  local record = charDB.last
+  if not record or record.toLevel - record.fromLevel ~= 1 then
     return gains
   end
+  local last = record.gains
   local raised = false
   for _, key in ipairs(STAT_KEYS) do
     raised = raised or (last[key] or 0) > 0

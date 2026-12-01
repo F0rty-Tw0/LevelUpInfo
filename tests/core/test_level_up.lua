@@ -472,8 +472,21 @@ local function test_test_preview_reuses_stat_gains_of_the_last_real_ding()
   Assert.equal(last.gains.intellect, 2)
 end
 
+local function test_test_preview_ignores_a_last_record_merged_over_several_levels()
+  local last = {
+    fromLevel = 55,
+    toLevel = 57,
+    gains = { health = 100, power = 140, talents = 2, strength = 0, agility = 2, stamina = 2, intellect = 4, spirit = 6 },
+    before = {},
+  }
+  setup(nil, { last = last })
+  LevelUp.ShowTest()
+  Assert.contains(shownGainTexts(), ALL_STATS_LINE)
+end
+
 local function test_test_preview_with_no_stat_gain_in_last_ding_uses_the_sample()
-  local last = { fromLevel = 9, toLevel = 10, gains = { health = 10, strength = 0, agility = 0, stamina = 0, intellect = 0, spirit = 0 }, before = {} }
+  local last =
+    { fromLevel = 9, toLevel = 10, gains = { health = 10, strength = 0, agility = 0, stamina = 0, intellect = 0, spirit = 0 }, before = {} }
   setup(nil, { last = last })
   LevelUp.ShowTest()
   Assert.contains(shownGainTexts(), ALL_STATS_LINE)
@@ -513,5 +526,6 @@ return function()
   test_test_preview_shows_one_all_stats_line()
   test_test_preview_with_all_stats_secret_refreshes_each_after_combat()
   test_test_preview_reuses_stat_gains_of_the_last_real_ding()
+  test_test_preview_ignores_a_last_record_merged_over_several_levels()
   test_test_preview_with_no_stat_gain_in_last_ding_uses_the_sample()
 end
