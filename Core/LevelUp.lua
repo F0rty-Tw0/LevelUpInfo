@@ -7,6 +7,7 @@ local Client = ns.Client or require("LevelUpInfo.Core.Client")
 local Events = ns.Events or require("LevelUpInfo.Core.Events")
 local Window = ns.Window or require("LevelUpInfo.UI.Window")
 
+local ipairs = ipairs
 local pairs = pairs
 local select = select
 
@@ -180,6 +181,29 @@ function LevelUp.ShowLast()
   show(record)
 end
 
+-- The preview's gains: the sample, with the five stats taken from the last real
+-- ding when it raised any, so the preview shows this class's real stat split.
+local function previewGains()
+  local gains = {}
+  for key, amount in pairs(SAMPLE_GAINS) do
+    gains[key] = amount
+  end
+  local last = charDB.last and charDB.last.gains
+  if not last then
+    return gains
+  end
+  local raised = false
+  for _, key in ipairs(STAT_KEYS) do
+    raised = raised or (last[key] or 0) > 0
+  end
+  if raised then
+    for _, key in ipairs(STAT_KEYS) do
+      gains[key] = last[key] or 0
+    end
+  end
+  return gains
+end
+
 -- Preview of a ding to `level` (default and out of range: the current level)
 -- with sample gains; ignores Enabled and Wait for combat.
 -- A gain whose live value is 0 (no mana on a Warrior) stays 0, so its line hides.
@@ -190,7 +214,7 @@ function LevelUp.ShowTest(level)
   end
   local record = newRecord(level - 1, level)
   record.isTest = true
-  for key, amount in pairs(SAMPLE_GAINS) do
+  for key, amount in pairs(previewGains()) do
     local live = record.before[key]
     local noMana = key == "power" and NO_MANA_CLASSES[select(2, _G.UnitClass("player"))]
     if live ~= 0 and not noMana then

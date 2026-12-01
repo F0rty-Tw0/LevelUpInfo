@@ -26,7 +26,8 @@ end
 
 -- Fresh fake client, modules and db per test; the player is level 10.
 -- `client` ("forever", "era", "tbc") stubs Client.Get; nil uses the real Client.
-local function setup(client)
+-- `charDB` is the per-character table; default empty.
+local function setup(client, charDB)
   W = Wow.Install()
   W.level = 10
   db = {
@@ -50,7 +51,7 @@ local function setup(client)
   Events = ns.Events
   Window.Install(db, { hidden = {} })
   LevelUp = assert(loadfile("Core/LevelUp.lua"))("LevelUpInfo", ns)
-  LevelUp.Install(db, {})
+  LevelUp.Install(db, charDB or {})
 end
 
 -- PLAYER_LEVEL_UP: level, health, power, talents, pvpSlots, str, agi, sta, int, spirit.
@@ -456,6 +457,28 @@ local function test_test_preview_with_all_stats_secret_refreshes_each_after_comb
   Assert.equal(regenRegistered(), false)
 end
 
+local function test_test_preview_reuses_stat_gains_of_the_last_real_ding()
+  local last = {
+    fromLevel = 56,
+    toLevel = 57,
+    gains = { health = 51, power = 69, talents = 1, strength = 0, agility = 1, stamina = 1, intellect = 2, spirit = 3 },
+    before = {},
+  }
+  setup(nil, { last = last })
+  LevelUp.ShowTest()
+  local gains = Window.Current().gains
+  Assert.equal(table.concat({ gains.strength, gains.agility, gains.stamina, gains.intellect, gains.spirit }, ","), "0,1,1,2,3")
+  Assert.notContains(shownGainTexts(), "All stats")
+  Assert.equal(last.gains.intellect, 2)
+end
+
+local function test_test_preview_with_no_stat_gain_in_last_ding_uses_the_sample()
+  local last = { fromLevel = 9, toLevel = 10, gains = { health = 10, strength = 0, agility = 0, stamina = 0, intellect = 0, spirit = 0 }, before = {} }
+  setup(nil, { last = last })
+  LevelUp.ShowTest()
+  Assert.contains(shownGainTexts(), ALL_STATS_LINE)
+end
+
 return function()
   test_install_registers_only_the_level_up_event()
   test_install_requires_a_character_table()
@@ -489,4 +512,6 @@ return function()
   test_test_preview_in_combat_shows_no_mana_line_for_a_class_without_mana()
   test_test_preview_shows_one_all_stats_line()
   test_test_preview_with_all_stats_secret_refreshes_each_after_combat()
+  test_test_preview_reuses_stat_gains_of_the_last_real_ding()
+  test_test_preview_with_no_stat_gain_in_last_ding_uses_the_sample()
 end
