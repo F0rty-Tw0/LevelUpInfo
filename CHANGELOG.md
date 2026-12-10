@@ -6,6 +6,8 @@ All releases: **0.1.x (current)**
 
 ## [Unreleased]
 
+## [0.1.14] - 2026-12-10
+
 - Hovering the minimap button now shows what your trainer will teach at your next new level, with prices and a total, so you can plan your gold between level-ups.
 
 ## [0.1.13] - 2026-12-01
