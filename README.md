@@ -42,7 +42,7 @@ Open them with `/lui` or under Options, AddOns, Level Up Info.
 | Wait for combat to end | Hold the window until you leave combat | On |
 | Scale | Window size (0.5 to 1.5) | 1.0 |
 | Reduced motion | Close the window at once instead of fading | Off |
-| Show minimap button | Show the minimap button (left-click: preview, right-click: options; drag it around the minimap) | On |
+| Show minimap button | Show the minimap button (left-click: preview, right-click: options; hover: skills at your next new level; drag it around the minimap) | On |
 | Reset position | Put the window back at its default spot | |
 | Clear skill data | Forget the skills learned from trainers | |
 | Test | Close the options and show a preview of the window | |

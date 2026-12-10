@@ -10,7 +10,8 @@ local framesBefore
 local TOLERANCE = 1e-9
 
 -- Fresh fake client and module per test; Install is left to the test.
-local function setup(minimapButton)
+-- addTooltipLines (optional) is passed through as the hover action.
+local function setup(minimapButton, addTooltipLines)
   W = Wow.Install()
   _G.LevelUpInfoMinimapButton = nil
   MinimapButton = assert(loadfile("UI/MinimapButton.lua"))("LevelUpInfo", {})
@@ -25,6 +26,7 @@ local function setup(minimapButton)
     onOptions = function()
       calls.options = calls.options + 1
     end,
+    addTooltipLines = addTooltipLines,
   })
 end
 
@@ -129,6 +131,32 @@ local function test_tooltip_names_both_clicks_and_hides_on_leave()
   )
 end
 
+local HINTS = "SetOwner button ANCHOR_LEFT|SetText Level Up Info|AddLine Left-click: preview 1 1 1|AddLine Right-click: options 1 1 1"
+
+local function test_tooltip_adds_peek_lines_before_show()
+  setup(true, function(tooltip)
+    tooltip:AddLine("peek")
+  end)
+  W.fireScript(_G.LevelUpInfoMinimapButton, "OnEnter")
+  Assert.equal(tooltipLog(), HINTS .. "|AddLine peek|Show")
+end
+
+local function test_tooltip_error_still_shows_hints()
+  local errors = {}
+  setup(true, function()
+    error("peek broke")
+  end)
+  W.def("geterrorhandler", function()
+    return function(err)
+      errors[#errors + 1] = err
+    end
+  end)
+  W.fireScript(_G.LevelUpInfoMinimapButton, "OnEnter")
+  Assert.equal(tooltipLog(), HINTS .. "|Show")
+  Assert.equal(#errors, 1)
+  Assert.equal(tostring(errors[1]):find("peek broke", 1, true) ~= nil, true)
+end
+
 local function test_right_click_opens_options()
   setup(true)
   W.fireScript(_G.LevelUpInfoMinimapButton, "OnClick", "RightButton")
@@ -211,6 +239,8 @@ return function()
   test_apply_off_then_on_shows_the_button_again()
   test_button_takes_both_clicks_and_left_drag()
   test_tooltip_names_both_clicks_and_hides_on_leave()
+  test_tooltip_adds_peek_lines_before_show()
+  test_tooltip_error_still_shows_hints()
   test_right_click_opens_options()
   test_left_click_shows_preview_without_arguments()
   test_strata_and_level_are_locked_like_other_minimap_buttons()

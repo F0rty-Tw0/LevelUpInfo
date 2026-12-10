@@ -39,6 +39,7 @@ UI/Layout.lua
 UI/GainLines.lua
 UI/SkillFill.lua
 UI/Window.lua
+UI/NextPeek.lua
 UI/MinimapButton.lua
 Core/LevelUp.lua
 Settings/Panel.lua

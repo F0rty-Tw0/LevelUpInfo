@@ -13,6 +13,7 @@ local LOAD_EVENT = "SPELL_DATA_LOAD_RESULT"
 -- are left out on purpose and come in through the require fallback; tests stub
 -- ns.OtherSources, and loading BuiltinSpells here would add built-in rows.
 WindowHelper.FILES = {
+  "Core/Client.lua",
   "Core/Localization.lua",
   "Core/Format.lua",
   "Core/Events.lua",

@@ -44,6 +44,15 @@ local function test_client_is_read_live_on_every_call()
   Assert.equal(Client.Get(), "tbc")
 end
 
+local function test_player_returns_class_race_faction_tokens()
+  require("tests.helpers.wow").Install()
+  local Client = assert(loadfile("Core/Client.lua"))("LevelUpInfo", {})
+  local class, race, faction = Client.Player()
+  Assert.equal(class, "PRIEST")
+  Assert.equal(race, "Scourge")
+  Assert.equal(faction, "Horde")
+end
+
 local function test_module_is_published_on_ns()
   local ns = {}
   local module = assert(loadfile("Core/Client.lua"))("LevelUpInfo", ns)
@@ -57,6 +66,7 @@ return function()
   test_era_when_classic_expansion_level_is_missing()
   test_era_when_classic_expansion_level_is_not_a_number()
   test_client_is_read_live_on_every_call()
+  test_player_returns_class_race_faction_tokens()
   test_module_is_published_on_ns()
   _G.C_TooltipInfo = nil
   _G.GetClassicExpansionLevel = nil

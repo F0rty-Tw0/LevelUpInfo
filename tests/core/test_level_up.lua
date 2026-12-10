@@ -40,6 +40,10 @@ local function setup(client, charDB)
     trainers = {},
   }
   local ns = { OtherSources = {} }
+  Window = WindowHelper.load(ns)
+  Events = ns.Events
+  Window.Install(db, { hidden = {} })
+  -- After the window load, which loads the real Client; LevelUp reads this one.
   if client then
     ns.Client = {
       Get = function()
@@ -47,9 +51,6 @@ local function setup(client, charDB)
       end,
     }
   end
-  Window = WindowHelper.load(ns)
-  Events = ns.Events
-  Window.Install(db, { hidden = {} })
   LevelUp = assert(loadfile("Core/LevelUp.lua"))("LevelUpInfo", ns)
   LevelUp.Install(db, charDB or {})
 end

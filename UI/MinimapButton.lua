@@ -102,6 +102,13 @@ local function onEnter(self)
   tooltip:SetText(Text("Level Up Info"))
   tooltip:AddLine(Text("Left-click: preview"), 1, 1, 1)
   tooltip:AddLine(Text("Right-click: options"), 1, 1, 1)
+  -- Optional extra lines; a failure there still shows the click hints.
+  if actions.addTooltipLines then
+    local ok, err = pcall(actions.addTooltipLines, tooltip)
+    if not ok then
+      _G.geterrorhandler()(err)
+    end
+  end
   tooltip:Show()
 end
 
@@ -152,7 +159,8 @@ function MinimapButton.Apply()
   button:Show()
 end
 
--- actions = { onPreview = fn, onOptions = fn }. Creates nothing while the setting is off.
+-- actions = { onPreview = fn, onOptions = fn, addTooltipLines = fn(tooltip) (optional) }.
+-- Creates nothing while the setting is off.
 function MinimapButton.Install(savedDB, buttonActions)
   db = savedDB
   actions = buttonActions
