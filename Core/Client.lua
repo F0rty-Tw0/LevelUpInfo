@@ -3,10 +3,12 @@ if type(ns) ~= "table" then
   ns = {}
 end
 
--- Which client's game rules (spells, weapon masters, class rules) apply.
+-- Which client's game rules apply, and who the player is (class, race, faction).
 -- API differences are still detected per feature where they are used;
 -- WOW_PROJECT_ID is never read.
 local Client = {}
+
+local select = select
 
 local FIRST_TBC_EXPANSION_LEVEL = 1
 
@@ -23,6 +25,15 @@ function Client.Get()
     return "tbc"
   end
   return "era"
+end
+
+-- Class token, race token and faction of the player, as the skill list and
+-- Next at N group read them.
+function Client.Player()
+  local class = select(2, _G.UnitClass("player"))
+  local race = select(2, _G.UnitRace("player"))
+  local faction = _G.UnitFactionGroup("player")
+  return class, race, faction
 end
 
 ns.Client = Client

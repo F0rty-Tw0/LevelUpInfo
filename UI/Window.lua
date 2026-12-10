@@ -3,6 +3,7 @@ if type(ns) ~= "table" then
   ns = {}
 end
 
+local Client = ns.Client or require("LevelUpInfo.Core.Client")
 local Localization = ns.Localization or require("LevelUpInfo.Core.Localization")
 local SkillList = ns.SkillList or require("LevelUpInfo.Data.SkillList")
 local NextLevel = ns.NextLevel or require("LevelUpInfo.Data.NextLevel")
@@ -18,7 +19,6 @@ local SkillFill = ns.SkillFill or require("LevelUpInfo.UI.SkillFill")
 local format = string.format
 local max = math.max
 local min = math.min
-local select = select
 local tinsert = table.insert
 local tostring = tostring
 local xpcall = xpcall
@@ -93,16 +93,8 @@ local function onFold(group)
   end
 end
 
--- class, race and faction of the player, as the skill list and Next at N group read them.
-local function player()
-  local class = select(2, _G.UnitClass("player"))
-  local race = select(2, _G.UnitRace("player"))
-  local faction = _G.UnitFactionGroup("player")
-  return class, race, faction
-end
-
 local function findNextLevel(toLevel)
-  local class, race, faction = player()
+  local class, race, faction = Client.Player()
   return NextLevel.Find(db.trainers, class, race, faction, toLevel, charDB.hidden)
 end
 
@@ -211,7 +203,7 @@ end
 
 local function fillSkills(record, gainCount)
   if not skillEntries then
-    local class, race, faction = player()
+    local class, race, faction = Client.Player()
     skillEntries, skillHint = SkillList.Build(db.trainers, class, race, faction, record.fromLevel, record.toLevel, isRankWaiting)
     nextStale = true
   end
