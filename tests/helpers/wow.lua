@@ -692,6 +692,9 @@ function Wow.Install()
   def("UnitLevel", function()
     return W.level
   end)
+  def("GetMaxPlayerLevel", function()
+    return W.maxLevel or 60
+  end)
   def("UnitClass", function()
     return "Priest", "PRIEST"
   end)
@@ -735,6 +738,7 @@ function Wow.Install()
   rawset(_G, "HIGHLIGHT_FONT_COLOR", color(1, 1, 1))
   rawset(_G, "NORMAL_FONT_COLOR", color(1, 0.82, 0))
   rawset(_G, "GREEN_FONT_COLOR", color(0.1, 1, 0.1))
+  rawset(_G, "GRAY_FONT_COLOR", color(0.5, 0.5, 0.5))
   rawset(_G, "HEALTH", "Health")
   rawset(_G, "MANA", "Mana")
   rawset(_G, "TALENT_POINTS", "Talent points")
@@ -746,7 +750,7 @@ function Wow.Install()
   -- as { methodName, args... }.
   W.tooltip = {}
   local gameTooltip = {}
-  for _, method in ipairs({ "SetOwner", "SetSpellByID", "Show", "Hide", "SetText", "AddLine" }) do
+  for _, method in ipairs({ "SetOwner", "SetSpellByID", "Show", "Hide", "SetText", "AddLine", "AddDoubleLine" }) do
     gameTooltip[method] = function(_, ...)
       W.tooltip[#W.tooltip + 1] = { method, ... }
     end

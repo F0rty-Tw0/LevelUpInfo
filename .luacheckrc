@@ -81,6 +81,9 @@ read_globals = {
   "SPELL_STATALL",
   "TALENT_POINTS",
   "UISpecialFrames",
+  -- Minimap tooltip peek
+  "GetMaxPlayerLevel",
+  "GRAY_FONT_COLOR",
   -- Options panel
   "CreateMinimalSliderFormatter",
   "HideUIPanel",
