@@ -6,6 +6,8 @@ All releases: **0.1.x (current)**
 
 ## [Unreleased]
 
+- Hovering the minimap button now shows what your trainer will teach at your next new level, with prices and a total, so you can plan your gold between level-ups.
+
 ## [0.1.13] - 2026-12-01
 
 - Fixed: a skill that trades health for mana (like Dark Sacrifice) now shows "Health" and "Mana" on its two change lines, instead of "Mana" twice.

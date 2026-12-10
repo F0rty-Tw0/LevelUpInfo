@@ -8,6 +8,7 @@ local SavedState = ns.SavedState or require("LevelUpInfo.Settings.SavedState")
 local TrainerScan = ns.TrainerScan or require("LevelUpInfo.Data.TrainerScan")
 local SpellFacts = ns.SpellFacts or require("LevelUpInfo.Data.SpellFacts")
 local Window = ns.Window or require("LevelUpInfo.UI.Window")
+local NextPeek = ns.NextPeek or require("LevelUpInfo.UI.NextPeek")
 local MinimapButton = ns.MinimapButton or require("LevelUpInfo.UI.MinimapButton")
 local LevelUp = ns.LevelUp or require("LevelUpInfo.Core.LevelUp")
 local Panel = ns.SettingsPanel or require("LevelUpInfo.Settings.Panel")
@@ -23,6 +24,7 @@ function Bootstrap.Initialize(saved, charSaved)
   _G.LevelUpInfoCharDB = charDB
   TrainerScan.Install(db)
   Window.Install(db, charDB)
+  NextPeek.Install(db, charDB)
   SpellFacts.Install(Window.Refresh)
   LevelUp.Install(db, charDB)
   Panel.Register(db, {
@@ -35,7 +37,7 @@ function Bootstrap.Initialize(saved, charSaved)
   })
   SlashCommand.Register(Panel.Open, LevelUp.ShowTest, LevelUp.ShowLast)
   -- Last: the button is optional, so a failure building it leaves /lui and the options working.
-  MinimapButton.Install(db, { onPreview = LevelUp.ShowTest, onOptions = Panel.Open })
+  MinimapButton.Install(db, { onPreview = LevelUp.ShowTest, onOptions = Panel.Open, addTooltipLines = NextPeek.AddLines })
   return db
 end
 
